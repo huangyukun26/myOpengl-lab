@@ -421,6 +421,170 @@ function updateLesson(){
 tabs.forEach(b=>b.addEventListener("click",updateLesson));
 updateLesson();
 
+// User-supplied maps are decoded entirely in the local browser; no network uploads.
+// Resize to 256x256 for consistent filtering and predictable VRAM usage.
+for (const [unit,name] of textureNames.entries()) {
+    const upload=document.getElementById("upload-"+name);
+    upload.onchange=async()=>{
+        const file=upload.files&&upload.files[0];
+        if(!file)return;
+        if(!file.type.startsWith("image/")||file.size>10*1024*1024){
+            status.textContent="请选择小于 10 MB 的图片";return;
+        }
+        try {
+            const bitmap=await createImageBitmap(file);
+            const preview=document.getElementById("preview-"+name);
+            const ctx=preview.getContext("2d");
+            ctx.clearRect(0,0,256,256);
+            ctx.drawImage(bitmap,0,0,256,256);
+            bitmap.close();
+            const data=ctx.getImageData(0,0,256,256);
+            gl.activeTexture(gl.TEXTURE0+unit);
+            gl.bindTexture(gl.TEXTURE_2D,maps[name]);
+            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,data.data);
+            gl.generateMipmap(gl.TEXTURE_2D);
+            const checkbox=document.getElementById("map-"+name);
+            checkbox.checked=true;checkbox.dispatchEvent(new Event("change"));
+            materialMode.value="textured";materialMode.dispatchEvent(new Event("change"));
+            status.textContent="已本地加载 "+name+" 贴图";
+        }catch(e){console.error(e);status.textContent="贴图读取失败："+e.message;}
+    };
+}
+
+// Code-reading stages are short annotated excerpts, not a second renderer.
+const codeStages={
+    cpu:{
+        description:"同一份 VAO/EBO 球体网格，CPU 通过 Uniform 给每次 draw 不同的 Metallic / Roughness 与世界位置。",
+        lines:[
+            "// CPU：同一个球体模型，循环画 7×7 个材质球",
+            "for (let row = 0; row < 7; row++)",
+            "  for (let col = 0; col < 7; col++) {",
+            "    const metallic = row / 7;                 // 行改变金属度",
+            "    const roughness = Math.max(col/7, .05);  // 列改变粗糙度",
+            "    gl.uniform1f(u.metal, metallic);         // 当前球的材质参数",
+            "    gl.uniform1f(u.rough, roughness);",
+            "    gl.uniform3f(u.offset, (col-3)*2.5, (row-3)*2.5, 0);",
+            "    gl.drawElements(gl.TRIANGLES,sphere.count,gl.UNSIGNED_SHORT,0);",
+            "  }"
+        ]},
+    vertex:{
+        description:"顶点增加 UV 属性。VS 输出 WorldPos、Normal 和 TexCoords，光栅化插值后 FS 才能对每一个像素读取纹理。",
+        lines:[
+            "layout(location=0) in vec3 aPos;     // 世界位置的模型空间输入",
+            "layout(location=1) in vec3 aNormal;  // 顶点宏观法线",
+            "layout(location=2) in vec2 aUV;      // 新增 UV",
+            "out vec3 WorldPos;",
+            "out vec3 Normal;",
+            "out vec2 TexCoords;",
+            "void main(){",
+            "    WorldPos=aPos*uScale+uOffset;   // 模型 → 世界坐标",
+            "    Normal=aNormal;                 // 球体仅平移和统一缩放",
+            "    TexCoords=aUV;                 // 传入光栅化插值阶段",
+            "    gl_Position=uViewProjection*vec4(WorldPos,1.0);",
+            "}"
+        ]},
+    texture:{
+        description:"颜色图与数据图不能混为一谈。Albedo 需要 sRGB→线性解码；Metallic / Roughness / AO 是数值贴图，直接取 R 通道。",
+        lines:[
+            "vec2 uv=TexCoords*uTile;                  // 可调 UV 重复次数",
+            "vec3 albedo=pow(texture(uAlbedoMap,uv).rgb,vec3(2.2));",
+            "// ↑ sRGB 颜色编码 → 线性 RGB，才参与 BRDF",
+            "float metallic=texture(uMetallicMap,uv).r;   // 线性数值",
+            "float roughness=texture(uRoughnessMap,uv).r; // 线性数值",
+            "float ao=texture(uAOMap,uv).r;               // 只影响 ambient",
+            "vec3 N=normalFromMap(normalize(Normal),uv); // 见下一阶段"
+        ]},
+    normal:{
+        description:"Normal Map 存储的是切线空间方向。dFdx/dFdy 估算 UV 轴在世界中的切线方向，构造 TBN 后才能正确照亮球面。",
+        lines:[
+            "vec3 mapNormal=texture(uNormalMap,uv).rgb*2.0-1.0;",
+            "mapNormal.xy*=uNormalStrength;       // 可调凹凸强度",
+            "mapNormal=normalize(mapNormal);",
+            "vec3 dp1=dFdx(WorldPos),dp2=dFdy(WorldPos);",
+            "vec2 duv1=dFdx(uv),duv2=dFdy(uv);",
+            "vec3 dp2perp=cross(dp2,N),dp1perp=cross(N,dp1);",
+            "vec3 T=dp2perp*duv1.x+dp1perp*duv2.x;",
+            "vec3 B=dp2perp*duv1.y+dp1perp*duv2.y;",
+            "float s=inversesqrt(max(max(dot(T,T),dot(B,B)),0.000001));",
+            "N=normalize(mat3(T*s,B*s,N)*mapNormal); // Tangent → World"
+        ]},
+    brdf:{
+        description:"材质在这一步变成 BRDF：D 算方向密度，G 算微观遮挡，F 算界面反射份额；外面的光照项还没乘进来。",
+        lines:[
+            "vec3 H=normalize(V+L);                    // 理想微面法线",
+            "float D=DistributionGGX(N,H,roughness);  // NDF",
+            "float G=GeometrySmith(N,V,L,roughness);  // 双向可见性",
+            "vec3 F0=mix(vec3(.04),albedo,metallic);  // 金属的 F0 有颜色",
+            "vec3 F=FresnelSchlick(max(dot(H,V),0.),F0);",
+            "vec3 specular=D*G*F/max(4.*NdotV*NdotL,0.0001);",
+            "vec3 kD=(vec3(1.)-F)*(1.-metallic);",
+            "vec3 diffuse=kD*albedo/PI;",
+            "vec3 brdf=diffuse+specular;              // f_r",
+            "// specular 里已有 F，不能再 * kS"
+        ]},
+    lights:{
+        description:"每一盏点光源都要重新求自己的 L 和 H，再重新计算 BRDF，最后乘 radiance 与 N·L，加到 Lo。",
+        lines:[
+            "vec3 Lo=vec3(0);",
+            "for (int i=0;i<4;i++){",
+            "  vec3 toLight=lightPos[i]-WorldPos;       // 片元到灯",
+            "  float dist=length(toLight);",
+            "  vec3 L=toLight/max(dist,0.0001);        // 本盏灯的方向",
+            "  vec3 radiance=lightColor[i]/max(dist*dist,0.0001);",
+            "  float NdotL=max(dot(N,L),0.0);",
+            "  // 此处重新用本盏灯的 L/H 计算 D、G、F、BRDF",
+            "  Lo += brdf*radiance*NdotL;            // 贡献求和",
+            "}"
+        ]},
+    display:{
+        description:"先在线性 HDR 空间内完成反射和叠加，再使用 Tone Mapping 压缩高亮，最后做 Gamma 显示编码。关闭任一步观察其视觉影响。",
+        lines:[
+            "vec3 ambient=vec3(.03)*albedo*ao;      // 暂时的 Ambient 近似",
+            "vec3 hdr=ambient+Lo;                   // 线性光照（可 > 1）",
+            "vec3 mapped=hdr/(hdr+vec3(1.0));       // Reinhard tone mapping",
+            "mapped=pow(mapped,vec3(1.0/2.2));      // Gamma 编码",
+            "FragColor=vec4(mapped,1.0);           // 最终显示到屏幕"
+        ]}
+};
+const codeTabs=[...document.querySelectorAll("[data-code]")];
+function showCode(key){
+    const e=codeStages[key];if(!e)return;
+    document.getElementById("code-desc").textContent=e.description;
+    document.getElementById("code-sample").textContent=e.lines.join("\n");
+    codeTabs.forEach(btn=>btn.classList.toggle("active",btn.dataset.code===key));
+}
+codeTabs.forEach(btn=>btn.onclick=()=>showCode(btn.dataset.code));
+showCode("cpu");
+
+// Guided presets provide a reproducible starting point for each experiment.
+function setSlider(id,value){const el=document.getElementById(id);el.value=value;el.dispatchEvent(new Event("input"));}
+function setToggle(id,checked){const el=document.getElementById(id);el.checked=checked;el.dispatchEvent(new Event("change"));}
+function setMaterial(value){materialMode.value=value;materialMode.dispatchEvent(new Event("change"));}
+function selectView(value){const button=tabs.find(b=>b.dataset.view===value);if(button)button.click();}
+document.getElementById("apply-experiment").onclick=()=>{
+    const mode=document.getElementById("experiment").value;
+    document.getElementById("reset").click();
+    if(mode==="textured"||mode==="normal"){
+        setMaterial("textured");setToggle("focus",true);setSlider("tile",4);
+    }
+    if(mode==="normal"){
+        setSlider("normal-strength",2);
+        selectView("texNormal");
+        showCode("normal");
+    }
+    if(mode==="single"){
+        setToggle("focus",true);
+        setSlider("metallic",.2);setSlider("roughness",.35);
+        for(let i=1;i<4;i++)setToggle("light-"+i,false);
+        selectView("specular");showCode("lights");
+    }
+    if(mode==="hdr"){
+        setToggle("focus",true);setSlider("intensity",2);
+        setToggle("tone",false);showCode("display");
+    }
+    if(mode==="textured"){selectView("final");showCode("texture");}
+    if(mode==="official"){selectView("final");showCode("cpu");}
+};
 document.getElementById("reset").onclick=()=>{
     rowSel.value="-1";colSel.value="-1";state.row=-1;state.col=-1;
     for(const [id,value] of [["metallic",".5"],["roughness",".5"],["ao","1"],["intensity","1"]]){
