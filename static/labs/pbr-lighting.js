@@ -237,7 +237,8 @@ function createSphere(segments=64,rings=64){
     }
     for(let y=0;y<rings;y++)for(let x=0;x<segments;x++){
         const a=y*(segments+1)+x,b=a+segments+1;
-        inds.push(a,b,a+1,b,b+1,a+1);
+        // Counter-clockwise when viewed from outside the sphere: outward-facing triangles.
+        inds.push(a,a+1,b,b,a+1,b+1);
     }
     const vao=gl.createVertexArray();gl.bindVertexArray(vao);
     const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);
