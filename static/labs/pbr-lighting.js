@@ -358,7 +358,12 @@ function createProceduralTexture(kind){
     for(let y=0;y<textureSize;y++)for(let x=0;x<textureSize;x++){
         const idx=(y*textureSize+x)*4;
         const color=pixel(kind,x,y);
-        for(let c=0;c<4;c++)image[idx+c]=data.data[idx+c]=color[c];
+        for(let c=0;c<4;c++){
+            // Canvas preview starts at upper-left, OpenGL texture UV starts at lower-left.
+            data.data[idx+c]=color[c];
+            const flipped=((textureSize-1-y)*textureSize+x)*4+c;
+            image[flipped]=color[c];
+        }
     }
     context.putImageData(data,0,0);
     // On-GPU texture stays RGBA8: color decoding is handled explicitly in shader.
@@ -442,7 +447,13 @@ for (const [unit,name] of textureNames.entries()) {
             const data=ctx.getImageData(0,0,256,256);
             gl.activeTexture(gl.TEXTURE0+unit);
             gl.bindTexture(gl.TEXTURE_2D,maps[name]);
-            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,data.data);
+            // Flip preview rows so GPU UV orientation matches the image shown in the UI.
+            const flipped=new Uint8Array(256*256*4);
+            for(let y=0;y<256;y++){
+                const from=y*256*4,to=(255-y)*256*4;
+                flipped.set(data.data.subarray(from,from+256*4),to);
+            }
+            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,flipped);
             gl.generateMipmap(gl.TEXTURE_2D);
             const checkbox=document.getElementById("map-"+name);
             checkbox.checked=true;checkbox.dispatchEvent(new Event("change"));
