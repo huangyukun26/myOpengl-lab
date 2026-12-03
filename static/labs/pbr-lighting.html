@@ -6,7 +6,7 @@
 .mapTile{background:#0b1828;border:1px solid #2a3b51;border-radius:10px;padding:9px;font-size:12px}
 .mapTile canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;image-rendering:auto;border:1px solid #31485d;border-radius:7px;margin:5px 0 7px}
 .mapTile label{display:flex;align-items:center;gap:4px;cursor:pointer}
-.mapTile small{font-size:11px}
+.mapTile small{font-size:11px}.mapTile input[type=file]{width:100%;font-size:10px;color:#9db5cb;margin-top:5px}.guided{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.guided p{margin:0}.codeMenu{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.codeMenu button.active{background:#285078;border-color:#82c3f8}.codeExplainer{background:#14253a;border-left:3px solid #7cbbf1;padding:10px 13px;border-radius:8px;font-size:13px;color:#bdd8f1}.codeTutorial pre{max-height:450px;overflow:auto;line-height:1.65}
 .note{padding:10px 13px;background:#10223a;border-left:3px solid #78baf1;border-radius:7px;color:#d5e8fa;margin-top:10px}
 @media(max-width:760px){.mapGrid{grid-template-columns:repeat(2,1fr)}}.pipeline{display:flex;gap:5px;align-items:stretch;flex-wrap:wrap;margin:9px 0}.step{flex:1;min-width:135px;border:1px solid #2e4562;border-radius:9px;padding:9px;background:#101f32;font-size:12px}.step b{display:block;color:#bde1ff}.step small{display:block;font-size:11px}.arrow{align-self:center;color:#71aade}code,pre{font-family:ui-monospace,monospace}pre{background:#080f1a;border:1px solid #23354c;border-radius:9px;padding:12px;color:#c7e2ff;font-size:12px;white-space:pre-wrap;overflow:auto}footer{padding:20px 0 32px;font-size:12px;color:var(--muted)}@media(max-width:760px){header{display:block}.row{grid-template-columns:1fr}.controls input[type=range]{width:100px}.arrow{display:none}}
 </style></head><body><main><header><div><span class="tag">LearnOpenGL PBR / Lighting · Official Scene + Diagnostic Controls</span><h1>PBR Lighting Lab · 材质与完整直接光照管线</h1><p>按官方示例绘制 <strong>7×7 球体 + 4 点光源</strong>：纵向 Metallic，横向 Roughness。用分项输出把 D、G、F 如何组成 BRDF 看清楚。</p></div><div><a href="pipeline/pbr-01-lighting.html">查看完整 Pipeline ↗</a><p><a href="https://learnopengl.com/PBR/Lighting" target="_blank" rel="noreferrer">官方教程 ↗</a></p></div></header>
@@ -24,7 +24,17 @@
 <label class="ctl">灯强度 <input id="intensity" type="range" min="0" max="2" step=".05" value="1"><span id="intensity-val" class="val">1.00</span></label>
 <button id="reset">重置官方参数</button><button id="resetCamera">重置相机</button>
 </div><p>单独选定行或列后，滑块只覆盖所选维度；未选中的维度仍保留官方梯度。调试通道显示所选分量，不改变 BRDF 核心公式。AO 只乘近似 Ambient，不修改直接光照。</p></section>
-<section class="panel"><h2>② Textured PBR · 逐片元贴图实验（原教程后半节）</h2>
+<section class="panel"><h2>② 引导式实验：从一个问题开始</h2>
+<div class="guided"><label class="ctl">实验案例
+<select id="experiment">
+<option value="official">A · 官方 49 球（Uniform）</option>
+<option value="textured">B · 纹理化单球（五张图）</option>
+<option value="normal">C · 只观察 Normal Map</option>
+<option value="single">D · 单个点光源与 BRDF</option>
+<option value="hdr">E · Tone Mapping / Gamma 观察</option>
+</select></label><button id="apply-experiment">应用案例</button><p>一键设置材质、光源与观察模式；接下来可手动修改任意控件。</p></div>
+</section>
+<section class="panel"><h2>③ Textured PBR · 逐片元贴图实验（原教程后半节）</h2>
 <div class="controls">
 <label class="ctl">材质输入方式 <select id="material-mode"><option value="uniform">Uniform · 官方球体梯度</option><option value="textured">Textured · 五通道纹理</option></select></label>
 <label class="ctl"><input type="checkbox" id="focus"> 单球放大观察</label>
@@ -33,14 +43,14 @@
 </div>
 <div id="material-mode-tip" class="hint">Uniform PBR：官方 7×7 梯度材质，所有材质参数在球表面保持常量。</div>
 <div class="mapGrid">
-<div class="mapTile"><b>Albedo · RGB</b><canvas id="preview-albedo" width="256" height="256"></canvas><label><input id="map-albedo" type="checkbox" checked> 使用颜色贴图</label><small>sRGB 颜色 → 线性空间</small></div>
-<div class="mapTile"><b>Normal · RGB</b><canvas id="preview-normal" width="256" height="256"></canvas><label><input id="map-normal" type="checkbox" checked> 使用法线贴图</label><small>RGB→[-1,1]→TBN→World</small></div>
-<div class="mapTile"><b>Metallic · R</b><canvas id="preview-metallic" width="256" height="256"></canvas><label><input id="map-metallic" type="checkbox" checked> 使用金属度贴图</label><small>线性数据，决定 kD 与 F0</small></div>
-<div class="mapTile"><b>Roughness · R</b><canvas id="preview-roughness" width="256" height="256"></canvas><label><input id="map-roughness" type="checkbox" checked> 使用粗糙度贴图</label><small>线性数据，决定 D 与 G</small></div>
-<div class="mapTile"><b>AO · R</b><canvas id="preview-ao" width="256" height="256"></canvas><label><input id="map-ao" type="checkbox" checked> 使用 AO 贴图</label><small>线性数据，仅作用 Ambient</small></div>
+<div class="mapTile"><b>Albedo · RGB</b><canvas id="preview-albedo" width="256" height="256"></canvas><label><input id="map-albedo" type="checkbox" checked> 使用颜色贴图</label><input type="file" id="upload-albedo" accept="image/png,image/jpeg,image/webp" aria-label="上传 Albedo 图片"><small>sRGB 颜色 → 线性空间</small></div>
+<div class="mapTile"><b>Normal · RGB</b><canvas id="preview-normal" width="256" height="256"></canvas><label><input id="map-normal" type="checkbox" checked> 使用法线贴图</label><input type="file" id="upload-normal" accept="image/png,image/jpeg,image/webp" aria-label="上传 Normal 图片"><small>RGB→[-1,1]→TBN→World</small></div>
+<div class="mapTile"><b>Metallic · R</b><canvas id="preview-metallic" width="256" height="256"></canvas><label><input id="map-metallic" type="checkbox" checked> 使用金属度贴图</label><input type="file" id="upload-metallic" accept="image/png,image/jpeg,image/webp" aria-label="上传 Metallic 图片"><small>线性数据，决定 kD 与 F0</small></div>
+<div class="mapTile"><b>Roughness · R</b><canvas id="preview-roughness" width="256" height="256"></canvas><label><input id="map-roughness" type="checkbox" checked> 使用粗糙度贴图</label><input type="file" id="upload-roughness" accept="image/png,image/jpeg,image/webp" aria-label="上传 Roughness 图片"><small>线性数据，决定 D 与 G</small></div>
+<div class="mapTile"><b>AO · R</b><canvas id="preview-ao" width="256" height="256"></canvas><label><input id="map-ao" type="checkbox" checked> 使用 AO 贴图</label><input type="file" id="upload-ao" accept="image/png,image/jpeg,image/webp" aria-label="上传 AO 图片"><small>线性数据，仅作用 Ambient</small></div>
 </div>
-<p>这五张是 <strong>浏览器本地生成、固定图案的教学纹理</strong>，不是 LearnOpenGL 官方外部素材，也不是声称有扫描材质的真实质量。它们让你可以关闭任意一张贴图，并直接看到这个输入如何影响 BRDF。</p></section>
-<section class="panel"><h2>③ 光照和最终显示：逐阶段比较</h2>
+<p>这五张默认是 <strong>浏览器本地生成的程序化教学纹理</strong>，不是原教程官方的照片材质。你也可以用每张卡片下方的文件输入，上传自己持有的 PNG/JPG/WebP 材质图（只在浏览器本地处理，不会上传至服务器）。请注意 Normal 贴图的切线空间 Y 轴方向约定可能因软件不同而异。</p></section>
+<section class="panel"><h2>④ 光照和最终显示：逐阶段比较</h2>
 <div class="controls">
 <label class="ctl"><input id="light-0" type="checkbox" checked> Light 1</label>
 <label class="ctl"><input id="light-1" type="checkbox" checked> Light 2</label>
@@ -49,10 +59,21 @@
 <label class="ctl"><input id="tone" type="checkbox" checked> Reinhard Tone Mapping</label>
 <label class="ctl"><input id="gamma" type="checkbox" checked> Gamma 编码</label>
 </div><p>关闭部分灯光看直接光照求和；关闭 Tone Mapping / Gamma 观察高亮截断和显示空间的区别。请注意这两项是最终颜色输出处理，不修改 D/G/F 公式。</p></section>
-<div class="row"><section class="panel"><h2>④ 片元着色器的计算次序</h2><div class="pipeline"><div class="step"><b>输入 N,V,L</b><small>WorldPos · Normal · camPos · 4 灯</small></div><div class="arrow">→</div><div class="step"><b>H, D, G, F</b><small>半程向量 · GGX · Smith · Fresnel</small></div><div class="arrow">→</div><div class="step"><b>BRDF</b><small>kD·albedo/π + DGF/4NdotVNdotL</small></div><div class="arrow">→</div><div class="step"><b>Lo</b><small>Σ BRDF × radiance × NdotL</small></div></div><pre>ambient = vec3(0.03) * albedo * ao;
+<div class="row"><section class="panel"><h2>⑤ 片元着色器的计算次序</h2><div class="pipeline"><div class="step"><b>输入 N,V,L</b><small>WorldPos · Normal · camPos · 4 灯</small></div><div class="arrow">→</div><div class="step"><b>H, D, G, F</b><small>半程向量 · GGX · Smith · Fresnel</small></div><div class="arrow">→</div><div class="step"><b>BRDF</b><small>kD·albedo/π + DGF/4NdotVNdotL</small></div><div class="arrow">→</div><div class="step"><b>Lo</b><small>Σ BRDF × radiance × NdotL</small></div></div><pre>ambient = vec3(0.03) * albedo * ao;
 color = ambient + Lo;
 color = color / (color + vec3(1.0)); // Reinhard
 color = pow(color, vec3(1.0/2.2));   // Gamma</pre></section>
-<section class="panel"><h2>⑤ 看效果时应该重点比较什么？</h2><p><b>D 通道：</b>观察法线朝向 H 的密度随粗糙度变化。D 是密度，可以超过 1，预览作了显示映射。</p><p><b>G 通道：</b>将相机旋转到掠射角，微平面可见性下降；注意它不是 SSAO 或大场景的投射阴影。</p><p><b>F 通道：</b>金属与非金属的 F0 差异明显；掠射角反射份额增加。</p><p><b>Textured PBR：</b>选择单球放大、切纹理模式，再分别关 Normal/Metallic/Roughness/AO，观察哪些参数影响每个像素；看五张 Map 视图确认输入是否正确。</p><p><b>Diffuse / Specular：</b>全金属几乎无漫反射，粗糙度改变高光分布。这里故意只做官方 <strong>直接光照</strong>；真实金属还需要后续 IBL 环境反射。</p></section></div>
+<section class="panel"><h2>⑥ 看效果时应该重点比较什么？</h2><p><b>D 通道：</b>观察法线朝向 H 的密度随粗糙度变化。D 是密度，可以超过 1，预览作了显示映射。</p><p><b>G 通道：</b>将相机旋转到掠射角，微平面可见性下降；注意它不是 SSAO 或大场景的投射阴影。</p><p><b>F 通道：</b>金属与非金属的 F0 差异明显；掠射角反射份额增加。</p><p><b>Textured PBR：</b>选择单球放大、切纹理模式，再分别关 Normal/Metallic/Roughness/AO，观察哪些参数影响每个像素；看五张 Map 视图确认输入是否正确。</p><p><b>Diffuse / Specular：</b>全金属几乎无漫反射，粗糙度改变高光分布。这里故意只做官方 <strong>直接光照</strong>；真实金属还需要后续 IBL 环境反射。</p></section></div>
+<section class="panel codeTutorial"><h2>⑦ 互动代码阅读 · 从 CPU 到最终屏幕</h2><p>先点一个阶段，理解这段代码输入什么、输出什么，再回到画布对应的 Debug 通道观察。</p>
+<div class="codeMenu" role="group" aria-label="代码阶段">
+<button class="active" data-code="cpu">CPU / Uniform</button>
+<button data-code="vertex">Vertex / UV</button>
+<button data-code="texture">五张纹理采样</button>
+<button data-code="normal">TBN Normal</button>
+<button data-code="brdf">D/G/F → BRDF</button>
+<button data-code="lights">灯光求和</button>
+<button data-code="display">Tone Map / Gamma</button>
+</div><div id="code-desc" class="codeExplainer">CPU 循环复用球体网格，每次绘制改 Uniform。纹理模式则为五张贴图设置 GPU 纹理单元。</div>
+<pre id="code-sample" aria-live="polite"></pre></section>
 <footer>WebGL2 implementation of LearnOpenGL PBR Lighting. PBR 计算在片元着色器中完成；这里采用 Forward Rendering，不假装有 G-Buffer、Shadow Mapping 或 IBL。</footer>
 </main><script src="pbr-lighting.js"></script></body></html>
