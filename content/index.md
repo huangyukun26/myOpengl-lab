@@ -2,6 +2,8 @@
 title: OpenGL Lab
 ---
 
+# OpenGL Lab
+
 ## 笔记
 
 ### Advanced OpenGL

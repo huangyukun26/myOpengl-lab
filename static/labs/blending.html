@@ -62,7 +62,7 @@
       <canvas id="glcanvas" width="900" height="560"></canvas>
       <div class="legend"><span><i class="dot a"></i>A：Far，z = 0.55</span><span><i class="dot b"></i>B：Near，z = 0.15</span></div>
       <div id="formula" class="formula"></div>
-      <div class="hint">重点看矩形交叠区。Depth Test 使用 <code>LESS</code>。如果近处透明片段先写入 Depth Buffer，远处 fragment 可能直接在 Depth Test 被杀掉，连 Blending 都到不了。</div>
+      <div class="hint">Depth Test 使用 <code>LESS</code>。近处片元先写入深度时，远处片元可能被深度测试丢弃。</div>
     </section>
 
     <aside class="card">
@@ -78,7 +78,7 @@
       <div class="row"><label>Source Factor</label><select id="srcFactor"></select></div>
       <div class="row"><label>Destination Factor</label><select id="dstFactor"></select></div>
       <div class="row"><label>Blend Equation</label><select id="equation"></select></div>
-      <div class="row"><label>绘制顺序</label><select id="order"><option value="far-near">A Far → B Near（推荐）</option><option value="near-far">B Near → A Far（故意错误）</option></select></div>
+      <div class="row"><label>绘制顺序</label><select id="order"><option value="far-near">A Far → B Near</option><option value="near-far">B Near → A Far</option></select></div>
 
       <label class="check"><input id="blend" type="checkbox" checked> GL_BLEND</label>
       <label class="check"><input id="depthTest" type="checkbox" checked> GL_DEPTH_TEST</label>

@@ -57,6 +57,6 @@ glDepthMask(GL_TRUE);
 
 `discard` 解决“这个 fragment 存不存在”；Blending 解决“这个 fragment 已经存在，它与 framebuffer 原颜色如何合成”。草、铁丝网这类 cutout 常用 alpha + `discard`；玻璃、烟雾才是典型半透明 blending。
 
-## 往外长的知识
+## 相关概念
 
-先保留三个接口：**Premultiplied Alpha、Linear-space Blending、Order Independent Transparency (OIT)**。以后做 UI、粒子、玻璃、毛发时会重新遇到。
+Premultiplied Alpha、Linear-space Blending、Order Independent Transparency (OIT)。
