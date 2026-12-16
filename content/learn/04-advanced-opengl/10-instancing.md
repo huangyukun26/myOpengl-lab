@@ -9,7 +9,6 @@ tags:
 
 # Instancing 实例化
 
-**LearnOpenGL 顺序：Advanced OpenGL → Instancing** · [原教程](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/10%20Instancing/)
 
 ## 这一节在渲染管线中的位置
 
@@ -286,7 +285,7 @@ Vertex Shader
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/instancing.html" method="get">
-  <button type="submit">🎮 打开 Instancing Lab</button>
+  <button type="submit">Instancing Lab</button>
 </form>
 
 Lab 使用 WebGL2 的真实实例化 API：`drawArraysInstanced`、`vertexAttribDivisor` 和 `gl_InstanceID`。其中最后一个实验会把同一份低模岩石 Mesh 实例化成小行星带，用同一个 Draw Call 绘制大量不同 Model Matrix 的实例。

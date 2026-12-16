@@ -10,9 +10,6 @@ tags:
 
 # Gamma Correction
 
-**LearnOpenGL 顺序：Advanced Lighting → Gamma Correction** · [原文](https://learnopengl.com/Advanced-Lighting/Gamma-Correction%2B) · [中文翻译](https://learnopengl-cn.github.io/05%20Advanced%20Lighting/02%20Gamma%20Correction/)
-
-中文页明确提示这一节尚未完全重写，建议对照英文原文阅读。本页按英文原文的结构整理，并结合官方源码说明输入纹理、光照计算和最终显示之间的空间转换。
 
 ## 这一节在渲染管线中的位置
 
@@ -199,7 +196,6 @@ if(gamma)
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/gamma-correction.html" method="get">
-  <button type="submit">🎮 Gamma Correction Lab · Linear / sRGB / Attenuation</button>
+  <button type="submit">Gamma Correction Lab · Linear / sRGB / Attenuation</button>
 </form>
 
-Lab 分为三个视图：灰阶编码、光照衰减、纹理输入。三个视图使用同一组转换关系，分别观察输出编码、线性光照和 sRGB 纹理解码对结果的影响。

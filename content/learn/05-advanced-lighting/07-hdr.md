@@ -340,5 +340,5 @@ Default Framebuffer
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/hdr.html" method="get">
-  <button type="submit">🎮 HDR Lab · LDR Clamp / Float Buffer / Exposure</button>
+  <button type="submit">HDR Lab · LDR Clamp / Float Buffer / Exposure</button>
 </form>

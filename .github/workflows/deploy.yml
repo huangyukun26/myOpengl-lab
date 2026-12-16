@@ -54,7 +54,16 @@ jobs:
           s = s.replace('baseUrl: quartz.jzhao.xyz', 'baseUrl: huangyukun26.github.io/myOpengl-lab')
           s = s.replace('GitHub: https://github.com/jackyzha0/quartz', 'GitHub: https://github.com/huangyukun26/myOpengl-lab')
           s = s.replace('        Discord Community: https://discord.gg/cRFFHYye7t\n', '')
+          import re
+          for plugin in ('graph', 'backlinks', 'table-of-contents', 'search', 'darkmode', 'reader-mode', 'breadcrumbs', 'content-meta', 'note-properties', 'footer'):
+              pattern = r'(- source: "@quartz-community/' + re.escape(plugin) + r'"\n\s+enabled:) true'
+              s = re.sub(pattern, r'\1 false', s)
+          s = s.replace('light: "#faf8f8"', 'light: "#ffffff"')
+          s = s.replace('secondary: "#284b63"', 'secondary: "#333333"')
+          s = s.replace('tertiary: "#587971"', 'tertiary: "#111111"')
+          s = s.replace('highlight: rgba(143, 159, 169, 0.15)', 'highlight: rgba(0, 0, 0, 0.04)')
           p.write_text(s)
+          Path('quartz/quartz/styles/custom.scss').write_text(Path('site/static/quartz-custom.scss').read_text())
           PY
 
       - name: Install and build Quartz

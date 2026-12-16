@@ -9,7 +9,6 @@ tags:
 
 # Face Culling 面剔除
 
-**LearnOpenGL 顺序：Advanced OpenGL → Face Culling**  ·  [原教程](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/04%20Face%20culling/)
 
 ## 这一节在渲染管线中的位置
 
@@ -37,10 +36,9 @@ glFrontFace(GL_CCW);  // 谁叫“正面”
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/face-culling.html" method="get">
-  <button type="submit">🎮 打开 Face Culling Lab</button>
+  <button type="submit">Face Culling Lab</button>
 </form>
 
-Lab 使用 LearnOpenGL 官方练习里的 **CW 立方体顶点数据**，并直接加载官方仓库的 `marble.jpg`。建议先保持 `CCW + GL_BACK`，然后只改 `glFrontFace(GL_CW)`；接着再把顶点数据切到官方练习的 CW 版本，看画面如何恢复。
 
 ## 一个容易忽略的工程坑
 

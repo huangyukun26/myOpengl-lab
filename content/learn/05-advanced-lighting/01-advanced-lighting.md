@@ -10,7 +10,6 @@ tags:
 
 # Advanced Lighting 高级光照
 
-**LearnOpenGL 顺序：Advanced Lighting → Advanced Lighting** · [原教程](https://learnopengl-cn.github.io/05%20Advanced%20Lighting/01%20Advanced%20Lighting/)
 
 ## 这一节在渲染管线中的位置
 
@@ -111,7 +110,7 @@ Blinn-Phong shininess = 32
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/advanced-lighting.html" method="get">
-  <button type="submit">🎮 打开 Advanced Lighting Lab · Phong vs Blinn-Phong</button>
+  <button type="submit">Advanced Lighting Lab</button>
 </form>
 
 Lab 会同时渲染同一个地面：

@@ -9,7 +9,6 @@ tags:
 
 # Geometry Shader 几何着色器
 
-**LearnOpenGL 顺序：Advanced OpenGL → Geometry Shader** · [原教程](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/09%20Geometry%20Shader/)
 
 ## 这一节在渲染管线中的位置
 
@@ -240,7 +239,7 @@ Fragment Shader
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/geometry-shader.html" method="get">
-  <button type="submit">🎮 打开 Geometry Shader Lab</button>
+  <button type="submit">Geometry Shader Lab</button>
 </form>
 
-浏览器的 WebGL2 **没有 Geometry Shader stage**。所以这个 Lab 不会伪装成真正的 WebGL Geometry Shader，而是严格按照桌面 OpenGL 的输入/输出语义，把 `gl_in[] → EmitVertex → EndPrimitive` 的结果可视化：点生成房子、三角形爆炸、法线生成线段。真正的 GLSL 代码仍以 LearnOpenGL 的桌面 OpenGL 版本为准。
+WebGL2 不支持 Geometry Shader；Lab 使用可视化展示图元的输入与输出。

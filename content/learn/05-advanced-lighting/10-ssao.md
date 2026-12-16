@@ -6,26 +6,6 @@ tags: [OpenGL, Advanced-Lighting, SSAO, Ambient-Occlusion, G-Buffer]
 
 # SSAO 屏幕空间环境光遮蔽
 
-SSAO 这一节如果只盯着最后那几十行 Shader，很容易觉得像一串没有来由的数学步骤。
-
-真正应该先回答的是：
-
-~~~text
-为什么普通 Ambient 不够？
-↓
-Ambient Occlusion 想近似什么？
-↓
-为什么可以只看屏幕上的 G-Buffer？
-↓
-一个 Fragment 周围到底采样什么？
-↓
-samplePos 为什么又要投影回屏幕？
-↓
-最后那个 AO 灰度值怎么进入 Lighting？
-~~~
-
-下面按这个因果顺序来。
-
 ![SSAO 半球采样](https://huangyukun26.github.io/myOpengl-lab/static/img/ssao-hemisphere.svg)
 
 ## 1. 从普通 Ambient Lighting 的问题开始
@@ -1298,5 +1278,5 @@ rangeCheck
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/ssao.html" method="get">
-  <button type="submit">🎮 SSAO Lab · Kernel / Radius / Bias / Noise / Blur</button>
+  <button type="submit">SSAO Lab · Kernel / Radius / Bias / Noise / Blur</button>
 </form>

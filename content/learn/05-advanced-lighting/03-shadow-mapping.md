@@ -243,7 +243,6 @@ Shadow Mapping 的判断依据是光源视角下的两份深度：Shadow Map 中
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/shadow-mapping.html" method="get">
-  <button type="submit">🎮 Shadow Mapping Lab</button>
+  <button type="submit">Shadow Mapping Lab</button>
 </form>
 
-Lab 提供最终阴影、Depth Map、Shadow Test 三种视图，并可调整 Bias、PCF 和光源位置。

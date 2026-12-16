@@ -14,12 +14,12 @@ canvas{display:block;width:100%;aspect-ratio:16/7;border-radius:12px;background:
 .controls{margin-top:12px}.ctl{display:flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--card);border-radius:9px;padding:7px 9px;font-size:12px;color:var(--muted)}.ctl input{width:150px}.ctl span{min-width:48px;text-align:right;color:var(--text)}
 .info{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin-top:14px}.card{border:1px solid var(--border);background:var(--panel);border-radius:14px;padding:14px}.card h2{font-size:15px;margin:0 0 8px}.card p,.card pre{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.card pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--card);border:1px solid var(--border);padding:10px;border-radius:10px;margin-top:8px}
 @media(max-width:760px){.head{align-items:flex-start;flex-direction:column}.info{grid-template-columns:1fr}.ctl input{width:100px}}
-</style></head>
+</style><link rel="stylesheet" href="./minimal.css?v=1">
+</head>
 <body><div class="wrap">
 <div class="head">
   <div>
     <h1>Gamma Correction Lab</h1>
-    <p>场景按 LearnOpenGL 原 Demo 的思路做：木地板、四个不同强度的点光源，同时比较 Gamma OFF / ON。</p>
   </div>
   <div class="tabs">
     <button class="tab active" data-mode="demo">完整 Demo</button>

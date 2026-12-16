@@ -25,12 +25,12 @@ canvas{width:100%;aspect-ratio:3/2;display:block;border-radius:12px;background:#
 .note{margin-top:14px;border:1px solid var(--border);background:var(--panel);border-radius:14px;padding:14px}
 .note h2{font-size:15px;margin:0 0 7px}.note p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
 @media(max-width:760px){.head{align-items:flex-start;flex-direction:column}.compare{grid-template-columns:1fr 1fr}.wrap{padding:12px}}
-</style></head>
+</style><link rel="stylesheet" href="./minimal.css?v=1">
+</head>
 <body><div class="wrap">
 <div class="head">
   <div>
     <h1>Anti Aliasing · Sampling Comparison Lab</h1>
-    <p>同一个场景同时用 1x、2x MSAA、4x MSAA、4x SSAA 渲染。内部故意使用低分辨率，再把结果放大，锯齿差异会更明显。</p>
   </div>
   <div class="controls">
     <button class="scene active" data-scene="geometry">几何边缘</button>
@@ -58,7 +58,7 @@ canvas{width:100%;aspect-ratio:3/2;display:block;border-radius:12px;background:#
 </section>
 
 <section class="note">
-  <h2>这个 Lab 要观察的不是“谁更糊”，而是它们到底多采样了什么</h2>
+  <h2>MSAA 与 SSAA</h2>
   <p>“几何边缘”模式下，MSAA 会非常明显，因为不同 sample 会得到不同的 primitive coverage；“纹理高频”模式里整块屏幕都被几何覆盖，coverage 几乎没有差别，所以 MSAA 帮助很有限，而 SSAA 因为真的以更高分辨率执行 shading，会更容易改善内部纹理走样。</p>
 </section>
 </div>

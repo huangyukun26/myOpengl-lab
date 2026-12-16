@@ -10,7 +10,6 @@ tags:
 
 # Advanced GLSL 高级 GLSL
 
-**LearnOpenGL 顺序：Advanced OpenGL → Advanced GLSL** · [原教程](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/08%20Advanced%20GLSL/)
 
 ## 这一节在渲染管线中的位置
 
@@ -209,10 +208,9 @@ UBO / Matrices
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/advanced-glsl.html" method="get">
-  <button type="submit">🎮 打开 Advanced GLSL Lab</button>
+  <button type="submit">Advanced GLSL Lab</button>
 </form>
 
-Lab 复现教程的四个不同 Shader Program：红、绿、黄、蓝四个物体共享一个 `Matrices` UBO。改变 Camera / Projection 时，只更新这一块 UBO；每个物体仍使用自己的 `model` uniform。页面同时展示 `gl_VertexID / gl_PointSize` 与常用 Fragment built-in 的含义。
 
 ## 放回渲染管线
 

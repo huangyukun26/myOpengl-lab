@@ -387,5 +387,5 @@ Screen
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/deferred-shading.html" method="get">
-  <button type="submit">🎮 Deferred Shading Lab · G-Buffer / Lights / Final</button>
+  <button type="submit">Deferred Shading Lab · G-Buffer / Lights / Final</button>
 </form>

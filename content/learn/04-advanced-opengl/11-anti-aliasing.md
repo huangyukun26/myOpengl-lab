@@ -10,7 +10,6 @@ tags:
 
 # Anti Aliasing 抗锯齿
 
-**LearnOpenGL 顺序：Advanced OpenGL → Anti Aliasing** · [原教程](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/11%20Anti%20Aliasing/)
 
 ## 这一节在渲染管线中的位置
 
@@ -90,10 +89,9 @@ glBlitFramebuffer(
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/anti-aliasing.html" method="get">
-  <button type="submit">🎮 打开 Anti Aliasing Lab · 1x / 4x MSAA / Resolve</button>
+  <button type="submit">Anti Aliasing Lab</button>
 </form>
 
-Lab 使用 WebGL2 真正创建两套离屏目标：左边是单采样 framebuffer，右边是 multisample renderbuffer，再通过 blitFramebuffer Resolve 到普通纹理。把画面放大观察斜边，会比只看概念图更容易理解 MSAA 到底改变了什么。
 
 ## 和 Framebuffer 一节连起来
 

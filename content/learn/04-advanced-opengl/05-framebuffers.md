@@ -10,7 +10,6 @@ tags:
 
 # Framebuffers 帧缓冲
 
-**LearnOpenGL 顺序：Advanced OpenGL → Framebuffers** · [原教程](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/05%20Framebuffers/)
 
 ## 这一节在渲染管线中的位置
 
@@ -84,10 +83,9 @@ DrawFullscreenQuad();
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/framebuffers.html" method="get">
-  <button type="submit">🎮 打开 Framebuffer Lab · 官方 container / metal 场景</button>
+  <button type="submit">Framebuffer Lab</button>
 </form>
 
-推荐先切换 `None → Inversion`，确认“场景已经变成一张可采样纹理”；再关闭 Depth/Stencil Attachment，看 off-screen pass 的深度关系如何出错；最后把 color attachment 分辨率改成 `0.25×`，观察为什么附件尺寸变化后 `glViewport` 也必须跟着改。
 
 ## 这节最容易踩的坑
 

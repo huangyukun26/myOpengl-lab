@@ -316,5 +316,5 @@ Depth Cubemap
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/point-shadows.html" method="get">
-  <button type="submit">🎮 Point Shadows Lab</button>
+  <button type="submit">Point Shadows Lab</button>
 </form>

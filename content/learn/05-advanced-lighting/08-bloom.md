@@ -283,5 +283,5 @@ Bloom 不是“发光材质”本身。它只是一个后处理：只要某个�
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/bloom.html" method="get">
-  <button type="submit">🎮 Bloom Lab · Threshold / Blur / Composite</button>
+  <button type="submit">Bloom Lab · Threshold / Blur / Composite</button>
 </form>

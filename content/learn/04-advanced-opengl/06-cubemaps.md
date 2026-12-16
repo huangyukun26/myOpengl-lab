@@ -11,7 +11,6 @@ tags:
 
 # Cubemaps 立方体贴图
 
-**LearnOpenGL 顺序：Advanced OpenGL → Cubemaps**  ·  [原教程](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/06%20Cubemaps/)
 
 ## 这一节在渲染管线中的位置
 
@@ -118,7 +117,7 @@ Cubemap **不是新的固定渲染阶段**。它是一种 Texture Resource，通
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/cubemaps.html" method="get">
-  <button type="submit">🎮 打开 Cubemap / Skybox 主 Lab</button>
+  <button type="submit">Cubemap / Skybox 主 Lab</button>
 </form>
 
 <form action="/myOpengl-lab/static/labs/cubemaps-extras.html" method="get">

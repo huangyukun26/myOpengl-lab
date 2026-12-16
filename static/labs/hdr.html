@@ -29,9 +29,10 @@ canvas{display:block;width:100%;aspect-ratio:16/7;border-radius:12px;background:
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .legend div{border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--card);font-size:12px;line-height:1.55}.legend b{display:block;margin-bottom:3px}
 @media(max-width:780px){.head{align-items:flex-start;flex-direction:column}.info{grid-template-columns:1fr}.legend{grid-template-columns:1fr}.ctl input{width:130px}.labels span{font-size:10px}}
-</style></head><body><div class="wrap">
+</style><link rel="stylesheet" href="./minimal.css?v=1">
+</head><body><div class="wrap">
 <div class="head">
-  <div><h1>HDR Tone Mapping Lab</h1><p>用同一份 HDR 浮点图像同时模拟“为窗外曝光”“为室内曝光”和“Tone Mapping”。重点看：不是换了场景，而是同一个 RGBA16F Buffer 用不同方式映射到屏幕。</p></div>
+  <div><h1>HDR Tone Mapping Lab</h1></div>
   <div class="tabs">
     <button class="tab active" data-mode="compare">三联对比</button>
     <button class="tab" data-mode="tone">Tone Mapped</button>

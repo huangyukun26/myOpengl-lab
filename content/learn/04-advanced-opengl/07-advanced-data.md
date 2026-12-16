@@ -10,7 +10,6 @@ tags:
 
 # Advanced Data 高级数据
 
-**LearnOpenGL 顺序：Advanced OpenGL → Advanced Data** · [原教程](https://learnopengl-cn.github.io/04%20Advanced%20OpenGL/07%20Advanced%20Data/)
 
 ## 这一节在渲染管线中的位置
 
@@ -126,10 +125,9 @@ Vertex Shader
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/advanced-data.html" method="get">
-  <button type="submit">🎮 打开 Advanced Data Lab</button>
+  <button type="submit">Advanced Data Lab</button>
 </form>
 
-Lab 包含三组操作：预留 Buffer 后用 `bufferSubData` 写不同区间；切换 Interleaved / Batched 布局并观察 stride 与 offset；把 VBO A 的内容直接复制到 VBO B 后切换绘制来源。
 
 ## 和下一节的关系
 

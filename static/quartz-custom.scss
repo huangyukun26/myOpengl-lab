@@ -1,0 +1,6 @@
+@use "./variables.scss" as *;
+:root{color-scheme:light}
+html[saved-theme="dark"]{--light:#fff;--lightgray:#e7e7e7;--gray:#777;--darkgray:#333;--dark:#171717;--secondary:#333;--tertiary:#111;--highlight:rgba(0,0,0,.04)}
+.page{max-width:1200px}
+@media (min-width:801px){.page>#quartz-body{grid-template-columns:260px minmax(0,850px);grid-template-rows:auto auto auto;grid-template-areas:"grid-sidebar-left grid-header" "grid-sidebar-left grid-center" "grid-sidebar-left grid-footer";column-gap:42px}.page>#quartz-body .sidebar.right{display:none}.page>#quartz-body .sidebar.left{padding:3rem 1.5rem 2rem 1rem;border-right:1px solid #eee}.page>#quartz-body .page-header{margin-top:3rem}}
+body{background:#fff;color:#292929}.page article{line-height:1.8}article h1,article h2,article h3{letter-spacing:-.02em}a.internal{background:transparent!important;padding:0!important}a:hover{text-decoration:underline}article button{background:#1c1c1c;color:#fff;border:0;border-radius:6px;padding:.65rem 1rem;cursor:pointer}article button:hover{background:#444}article iframe{max-width:100%}

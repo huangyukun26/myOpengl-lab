@@ -412,5 +412,5 @@ Final Color
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/normal-mapping.html" method="get">
-  <button type="submit">🎮 Normal Mapping Lab</button>
+  <button type="submit">Normal Mapping Lab</button>
 </form>

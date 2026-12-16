@@ -416,5 +416,5 @@ Parallax Mapping
 ## Interactive Lab
 
 <form action="/myOpengl-lab/static/labs/parallax-mapping.html" method="get">
-  <button type="submit">🎮 Parallax Mapping Lab</button>
+  <button type="submit">Parallax Mapping Lab</button>
 </form>

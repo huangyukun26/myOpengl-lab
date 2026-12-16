@@ -31,10 +31,11 @@ button.active{background:#0d2740;border-color:#58a6ff;color:#79c0ff}
 .badge{display:inline-block;border:1px solid #30363d;border-radius:999px;padding:3px 8px;color:#8b949e;font-size:11px;margin-right:5px}
 @media(max-width:930px){.layout{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
 </style>
+<link rel="stylesheet" href="./minimal.css?v=1">
 </head>
 <body><main>
 <h1>OpenGL · Instancing Lab</h1>
-<div class="sub">同一份 Mesh，很多个 Instance。重点不是“复制顶点”，而是让 <b>per-vertex</b> 和 <b>per-instance</b> 数据以不同频率进入 Vertex Shader，并把大量重复 Draw Call 合并掉。</div>
+
 <div class="layout">
 <section class="card">
 <canvas id="glcanvas" width="1000" height="625"></canvas>
