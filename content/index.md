@@ -31,22 +31,22 @@ title: OpenGL Lab
 
 ## 交互 Lab
 
-- [Blending Lab](/myOpengl-lab/static/labs/blending.html)
-- [Face Culling Lab](/myOpengl-lab/static/labs/face-culling.html)
-- [Framebuffers Lab](/myOpengl-lab/static/labs/framebuffers.html)
-- [Cubemaps Lab](/myOpengl-lab/static/labs/cubemaps.html)
-- [Advanced Data Lab](/myOpengl-lab/static/labs/advanced-data.html)
-- [Advanced GLSL Lab](/myOpengl-lab/static/labs/advanced-glsl.html)
-- [Geometry Shader Lab](/myOpengl-lab/static/labs/geometry-shader.html)
-- [Instancing Lab](/myOpengl-lab/static/labs/instancing.html)
-- [Anti Aliasing Lab](/myOpengl-lab/static/labs/anti-aliasing.html)
-- [Advanced Lighting Lab](/myOpengl-lab/static/labs/advanced-lighting.html)
-- [Gamma Correction Lab](/myOpengl-lab/static/labs/gamma-correction.html)
-- [Shadow Mapping Lab](/myOpengl-lab/static/labs/shadow-mapping.html)
-- [Point Shadows Lab](/myOpengl-lab/static/labs/point-shadows.html)
-- [Normal Mapping Lab](/myOpengl-lab/static/labs/normal-mapping.html)
-- [Parallax Mapping Lab](/myOpengl-lab/static/labs/parallax-mapping.html)
-- [HDR Lab](/myOpengl-lab/static/labs/hdr.html)
-- [Bloom Lab](/myOpengl-lab/static/labs/bloom.html)
-- [Deferred Shading Lab](/myOpengl-lab/static/labs/deferred-shading.html)
-- [SSAO Lab](/myOpengl-lab/static/labs/ssao.html)
+<form action="/myOpengl-lab/static/labs/blending.html" method="get"><button type="submit">Blending Lab</button></form>
+<form action="/myOpengl-lab/static/labs/face-culling.html" method="get"><button type="submit">Face Culling Lab</button></form>
+<form action="/myOpengl-lab/static/labs/framebuffers.html" method="get"><button type="submit">Framebuffers Lab</button></form>
+<form action="/myOpengl-lab/static/labs/cubemaps.html" method="get"><button type="submit">Cubemaps Lab</button></form>
+<form action="/myOpengl-lab/static/labs/advanced-data.html" method="get"><button type="submit">Advanced Data Lab</button></form>
+<form action="/myOpengl-lab/static/labs/advanced-glsl.html" method="get"><button type="submit">Advanced GLSL Lab</button></form>
+<form action="/myOpengl-lab/static/labs/geometry-shader.html" method="get"><button type="submit">Geometry Shader Lab</button></form>
+<form action="/myOpengl-lab/static/labs/instancing.html" method="get"><button type="submit">Instancing Lab</button></form>
+<form action="/myOpengl-lab/static/labs/anti-aliasing.html" method="get"><button type="submit">Anti Aliasing Lab</button></form>
+<form action="/myOpengl-lab/static/labs/advanced-lighting.html" method="get"><button type="submit">Advanced Lighting Lab</button></form>
+<form action="/myOpengl-lab/static/labs/gamma-correction.html" method="get"><button type="submit">Gamma Correction Lab</button></form>
+<form action="/myOpengl-lab/static/labs/shadow-mapping.html" method="get"><button type="submit">Shadow Mapping Lab</button></form>
+<form action="/myOpengl-lab/static/labs/point-shadows.html" method="get"><button type="submit">Point Shadows Lab</button></form>
+<form action="/myOpengl-lab/static/labs/normal-mapping.html" method="get"><button type="submit">Normal Mapping Lab</button></form>
+<form action="/myOpengl-lab/static/labs/parallax-mapping.html" method="get"><button type="submit">Parallax Mapping Lab</button></form>
+<form action="/myOpengl-lab/static/labs/hdr.html" method="get"><button type="submit">HDR Lab</button></form>
+<form action="/myOpengl-lab/static/labs/bloom.html" method="get"><button type="submit">Bloom Lab</button></form>
+<form action="/myOpengl-lab/static/labs/deferred-shading.html" method="get"><button type="submit">Deferred Shading Lab</button></form>
+<form action="/myOpengl-lab/static/labs/ssao.html" method="get"><button type="submit">SSAO Lab</button></form>
